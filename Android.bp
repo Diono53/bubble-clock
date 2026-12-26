@@ -1,0 +1,21 @@
+// BELUM DIUJI. Salin folder ini ke AOSP tree, misal packages/apps/BubbleClock,
+// lalu cek nama static_libs Compose sesuai tree-mu (cari dengan: grep -rl "androidx.compose" build/soong).
+// Untuk jadi jam lockscreen sungguhan, Activity ini perlu diganti dengan adapter
+// ke BaseClockProvider milik SystemUI. Lihat README.md bagian "Integrasi AOSP".
+android_app {
+    name: "BubbleClock",
+    srcs: ["app/src/main/java/**/*.kt"],
+    resource_dirs: ["app/src/main/res"],
+    manifest: "app/src/main/AndroidManifest.xml",
+    platform_apis: true,
+    certificate: "platform",
+    privileged: true,
+    min_sdk_version: "33",
+    static_libs: [
+        // TODO: sesuaikan dengan nama modul Compose yang ada di tree-mu.
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.ui_ui",
+        "androidx.compose.foundation_foundation",
+        "androidx.activity_activity-compose",
+    ],
+}
